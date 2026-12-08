@@ -1,9 +1,7 @@
+
 // ===============================
 // InterviewMirror AI
 // ===============================
-
-// Paste your NEW Gemini API key here
-const API_KEY = "";
 
 
 // ===============================
@@ -128,10 +126,7 @@ function startListening() {
     document.getElementById("answer").value = "";
 
 
-    // ===============================
     // When listening starts
-    // ===============================
-
     recognition.onstart = function () {
 
         document.getElementById("voiceStatus").innerText =
@@ -139,10 +134,7 @@ function startListening() {
     };
 
 
-    // ===============================
     // When speech is detected
-    // ===============================
-
     recognition.onresult = function (event) {
 
         let currentTranscript = "";
@@ -158,19 +150,13 @@ function startListening() {
                 event.results[i][0].transcript;
 
 
-            // Final speech
             if (event.results[i].isFinal) {
 
-                finalTranscript +=
-                    transcript + " ";
+                finalTranscript += transcript + " ";
 
-            }
+            } else {
 
-            // Speech still being processed
-            else {
-
-                currentTranscript +=
-                    transcript;
+                currentTranscript += transcript;
             }
         }
 
@@ -181,10 +167,7 @@ function startListening() {
     };
 
 
-    // ===============================
     // Voice error
-    // ===============================
-
     recognition.onerror = function (event) {
 
         document.getElementById("voiceStatus").innerText =
@@ -197,10 +180,7 @@ function startListening() {
     };
 
 
-    // ===============================
     // Listening stopped
-    // ===============================
-
     recognition.onend = function () {
 
         document.getElementById("answer").value =
@@ -221,7 +201,17 @@ function startListening() {
 
 
     // Start microphone
-    recognition.start();
+    try {
+
+        recognition.start();
+
+    } catch (error) {
+
+        document.getElementById("voiceStatus").innerText =
+            "❌ Unable to start microphone. Please try again.";
+
+        console.error(error);
+    }
 }
 
 
@@ -254,10 +244,7 @@ async function analyzeAnswer() {
         document.getElementById("result");
 
 
-    // ===============================
     // Check question
-    // ===============================
-
     if (currentQuestion === "") {
 
         result.innerText =
@@ -267,10 +254,7 @@ async function analyzeAnswer() {
     }
 
 
-    // ===============================
     // Check answer
-    // ===============================
-
     if (answer === "") {
 
         result.innerText =
@@ -280,26 +264,7 @@ async function analyzeAnswer() {
     }
 
 
-    // ===============================
-    // Check API key
-    // ===============================
-
-    if (
-        API_KEY === "" ||
-        API_KEY === "YOUR_NEW_API_KEY"
-    ) {
-
-        result.innerText =
-            "Please add your Gemini API key in script.js.";
-
-        return;
-    }
-
-
-    // ===============================
     // Show loading message
-    // ===============================
-
     result.innerText =
         "🤖 Analyzing your answer...";
 
@@ -310,10 +275,7 @@ async function analyzeAnswer() {
             document.getElementById("role").value;
 
 
-        // ===============================
         // AI Prompt
-        // ===============================
-
         const prompt = `
 
 You are a professional interview coach.
@@ -357,100 +319,40 @@ Do not be harsh.
 `;
 
 
-        // ===============================
-        // Gemini API Request
-        // ===============================
-
+        // Send request to backend
         const response = await fetch(
-
-           "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
-
+            "http://localhost:3000/api/analyze",
             {
                 method: "POST",
 
                 headers: {
-
-                    "Content-Type": "application/json",
-
-                    "x-goog-api-key": API_KEY
+                    "Content-Type": "application/json"
                 },
 
                 body: JSON.stringify({
-
-                    contents: [
-
-                        {
-
-                            parts: [
-
-                                {
-                                    text: prompt
-                                }
-
-                            ]
-
-                        }
-
-                    ]
-
+                    prompt: prompt
                 })
             }
         );
 
 
-        // ===============================
         // Convert response to JSON
-        // ===============================
-
         const data =
             await response.json();
 
 
-        // ===============================
-        // Check API error
-        // ===============================
-
+        // Check backend error
         if (!response.ok) {
 
-            console.error(
-                "Gemini API Error:",
-                data
-            );
-
             throw new Error(
-
-                data.error?.message ||
-
-                "Gemini API request failed."
+                data.error || "Analysis failed."
             );
         }
 
 
-        // ===============================
-        // Get AI feedback
-        // ===============================
-
-        const feedback =
-            data.candidates?.[0]
-                ?.content?.parts?.[0]
-                ?.text;
-
-
-        if (feedback) {
-
-            result.innerText =
-                feedback;
-
-        } else {
-
-            result.innerText =
-                "No feedback was generated.";
-
-            console.log(
-                "Gemini response:",
-                data
-            );
-        }
+        // Display AI feedback
+        result.innerText =
+            data.feedback || "No feedback generated.";
 
 
     } catch (error) {
