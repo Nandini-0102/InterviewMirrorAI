@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>InterviewMirror AI</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Title -->
+        <h1>🎤 InterviewMirror AI</h1>
+
+        <p>Practice interviews and get instant AI feedback</p>
+
+
+        <!-- Select Role -->
+        <h3>Select Role</h3>
+
+        <select id="role">
+
+            <option value="Software Developer">
+                Software Developer
+            </option>
+
+            <option value="Data Analyst">
+                Data Analyst
+            </option>
+
+            <option value="Cybersecurity Analyst">
+                Cybersecurity Analyst
+            </option>
+
+        </select>
+
+        <br><br>
+
+
+        <!-- Generate Question -->
+        <button onclick="generateQuestion()">
+            Generate Question
+        </button>
+
+
+        <!-- Question -->
+        <div class="question-box">
+
+            <h3>Interview Question</h3>
+
+            <p id="question">
+                Click "Generate Question" to get a question.
+            </p>
+
+        </div>
+
+
+        <!-- Answer -->
+        <h3>Your Answer</h3>
+
+        <textarea
+            id="answer"
+            placeholder="Type your answer or click Speak Answer..."
+            rows="8">
+        </textarea>
+
+        <br><br>
+
+
+        <!-- Voice Buttons -->
+        <button onclick="startListening()">
+            🎙️ Speak Answer
+        </button>
+
+        <button onclick="stopListening()">
+            ⏹️ Stop
+        </button>
+
+        <p id="voiceStatus"></p>
+
+
+        <!-- Analyze -->
+        <br>
+
+        <button onclick="analyzeAnswer()">
+            🤖 Analyze Answer
+        </button>
+
+
+        <!-- AI Feedback -->
+        <div class="result-box">
+
+            <h3>🤖 AI Feedback</h3>
+
+            <pre id="result">
+Your feedback will appear here.
+            </pre>
+
+        </div>
+
+    </div>
+
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
