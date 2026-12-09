@@ -321,7 +321,7 @@ Do not be harsh.
 
         // Send request to backend
         const response = await fetch(
-            "http://localhost:3000/api/analyze",
+            "https://interviewmirrorai.onrender.com/api/analyze",
             {
                 method: "POST",
 
